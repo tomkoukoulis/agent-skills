@@ -11,7 +11,7 @@ Make Skills from the central Git repository available to Claude Code through sym
 
 ## Locations
 
-- Source repository: ~/projects/facm11-bayesian-beavers-tomkoukoulis-claude-skills/
+- Source repository: ~/projects/agent-skills/
 - Claude Skills directory: ~/.claude/skills/
 
 ## Workflow
