@@ -31,7 +31,11 @@ Present the audit in this exact order:
 - **Key Findings:** Bullet list grouped by **Critical** (including prompt-injection or runaway-loop risks), **Improvement**, and **Nit** (omit empty severities).
 
 ### 2. Proposed Changes (Diff)
-Show a standard unified `diff` block comparing the current `SKILL.md` to the improved version. Keep edits surgical—do not rewrite sections that already work well or enforce arbitrary heading names.
+For each proposed change, specify:
+- Where in the file it would go (section heading or line context).
+- A unified `diff` (`-` for old lines, `+` for new ones) with surrounding context lines; for edits within a line, also highlight the exact characters or words changed.
+
+Keep edits surgical—do not rewrite sections that already work well or enforce arbitrary heading names.
 
 ### 3. Confirmation Prompt
 End your response by asking:
