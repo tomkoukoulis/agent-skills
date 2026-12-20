@@ -38,7 +38,6 @@ For each proposed change, specify:
 Keep edits surgical. Prefer editing, tightening, or replacing flawed lines over appending new ones. Do not rewrite sections that already work well or enforce arbitrary heading names.
 Keep edits surgical and `SKILL.md` lean: Prefer editing, tightening, or replacing flawed lines over appending new ones, and move bulky examples into `references/`. Do not rewrite sections that already work well or enforce arbitrary heading names.
 
-
 ### 3. Confirmation Prompt
 End your audit by asking:
 > "Would you like me to apply these changes to `[file-path]`?"
