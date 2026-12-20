@@ -48,7 +48,8 @@ Say so in one line in your final message, for example "No lessons from the fight
 Use `AskUserQuestion`, or ask directly in chat if that tool is unavailable, one question per Skill, with all of that Skill's lessons in it. The question must stand on its own. Include:
 - The Skill name and the real path of its `SKILL.md`.
 - Where in the file it would go.
-- Each proposed change as a unified diff (`-` for lines removed, `+` for lines added) with enough surrounding context lines to see where it lands.
+- Each proposed change as a unified diff (`-` for old lines, `+` for new ones) with surrounding context lines; for edits within a line, also highlight the exact characters or words changed.
+
 
 Offer these options:
 - **Add these lessons** (recommended when the lesson is clearly correct)
