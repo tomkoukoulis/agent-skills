@@ -35,11 +35,17 @@ For each proposed change, specify:
 - Where in the file it would go (section heading or line context).
 - A unified `diff` (`-` for old lines, `+` for new ones) with surrounding context lines; for edits within a line, also highlight the exact characters or words changed.
 
-Keep edits surgical—do not rewrite sections that already work well or enforce arbitrary heading names.
+Keep edits surgical. Prefer editing, tightening, or replacing flawed lines over appending new ones. Do not rewrite sections that already work well or enforce arbitrary heading names.
 
 ### 3. Confirmation Prompt
-End your response by asking:
+End your audit by asking:
 > "Would you like me to apply these changes to `[file-path]`?"
+
+If approved, apply **only** the approved changes following these rules:
+- Preserve exact commands, paths, and flags unless fixing a verified broken path.
+- Never change the frontmatter `name` or the skill's directory name.
+- If `SKILL.md` is a symlink, resolve and edit the file at its real target path.
+- If the real path is inside a git repo, check `git status` and ask before committing or opening a PR unless repo instructions state otherwise.
 
 ## Rules
 - **Never edit or overwrite `SKILL.md` automatically.** Wait for explicit user approval after showing the diff.
