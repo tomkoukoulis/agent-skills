@@ -50,7 +50,6 @@ Use `AskUserQuestion`, or ask directly in chat if that tool is unavailable, one 
 - Where in the file it would go.
 - Each proposed change as a unified diff (`-` for old lines, `+` for new ones) with surrounding context lines; for edits within a line, also highlight the exact characters or words changed.
 
-
 Offer these options:
 - **Add these lessons** (recommended when the lesson is clearly correct)
 - **Add with changes** (the user states the wording or placement in their reply)
@@ -64,6 +63,7 @@ Offer these options:
 - Do not change the front matter `name` or the directory name.
 - Edit the file at its real path, not through the symlink.
 - If the real path is inside a git repo, check `git status` and ask before committing or opening a PR unless repo instructions say otherwise.
+- Keep edits surgical. Do not rewrite sections that already work well or enforce arbitrary heading names.
 
 ### 6. Verify
 
