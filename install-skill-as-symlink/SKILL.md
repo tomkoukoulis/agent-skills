@@ -11,7 +11,7 @@ Make Skills from the central Git repository available to Claude Code through sym
 
 ## Locations
 
-- Source repository: ~/projects/agent-skills/
+- Source repository: the parent directory of this Skill's real path. Find it with `readlink -f ~/.claude/skills/install-skill-as-symlink` and take that path's parent. If the link is missing or does not resolve, ask the user for the repository path. Never assume a default location.
 - Claude Skills directory: ~/.claude/skills/
 
 ## Workflow
