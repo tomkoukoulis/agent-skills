@@ -1,6 +1,6 @@
 ---
 name: improve-code-readability
-description: Make existing code easier to read without changing what it does. Use when the user asks to make code readable, clearer, cleaner or self-explanatory, to tidy or simplify a module, to remove unnecessary comments, names or constants, or to review code for readability. Stops first if test coverage is lacking, and never fixes bugs or writes tests. Covers names, comments, functions, variables, constants, types and data shapes, following Martin Fowler's refactoring ideas and readability research. Draft: not yet tested on other code.
+description: Make existing code easier to read without changing what it does. Use when the user asks to make code readable, clearer, cleaner or self-explanatory, to tidy or simplify a module, to remove unnecessary comments, names or constants, or to review code for readability. Stops first if test coverage is lacking, and never fixes bugs or writes tests. Covers names, comments, functions, variables, constants, types and data shapes, following Martin Fowler's refactoring ideas and readability research. Draft, not yet tested on other code.
 ---
 
 # Improve Code Readability
