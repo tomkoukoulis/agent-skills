@@ -5,10 +5,11 @@ A shared collection of Claude Code Skills for software engineering work. Each Sk
 ## Prerequisites
 
 - [Claude Code](https://claude.com/claude-code) installed.
-- This repository cloned locally, for example:
+- This repository cloned locally, at any path you choose. The examples below call that path `$AGENT_SKILLS`:
 
   ```bash
-  git clone https://github.com/tomkoukoulis/agent-skills.git ~/projects/agent-skills
+  export AGENT_SKILLS="/path/to/agent-skills"
+  git clone https://github.com/tomkoukoulis/agent-skills.git "$AGENT_SKILLS"
   ```
 
 - The `install-skill-as-symlink` Skill installed (see below).
@@ -19,7 +20,7 @@ The `install-skill-as-symlink` Skill is the tool that installs every other Skill
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -s ~/projects/agent-skills/install-skill-as-symlink ~/.claude/skills/install-skill-as-symlink
+ln -s "$AGENT_SKILLS/install-skill-as-symlink" ~/.claude/skills/install-skill-as-symlink
 ```
 
 Start a new Claude Code session afterwards so it picks up the Skill.
@@ -37,7 +38,7 @@ The installer will:
 1. List the **available** Skills (directories in this repo with a `SKILL.md`), the **installed** ones, and any **orphans** in `~/.claude/skills/` that no longer match a Skill in the repo.
 2. Show the Skills it plans to install, with their source and destination paths.
 3. Wait for your confirmation before creating anything.
-4. Create absolute symlinks such as `~/.claude/skills/<skill-name>` → `~/projects/agent-skills/<skill-name>`.
+4. Create absolute symlinks such as `~/.claude/skills/<skill-name>` → `<agent-skills>/<skill-name>`, where `<agent-skills>` is wherever the repository lives. The installer finds it from its own symlink, so no fixed location is needed.
 5. Verify each symlink resolves to a directory containing `SKILL.md`.
 
 It never overwrites an existing file, directory or symlink. If a destination already exists and points somewhere else, it reports the conflict and leaves it alone.
@@ -47,7 +48,7 @@ It never overwrites an existing file, directory or symlink. If a destination alr
 If you prefer not to use the installer, create the symlink yourself. Use the Skill's directory name for both the link and the target:
 
 ```bash
-ln -s ~/projects/agent-skills/<skill-name> ~/.claude/skills/<skill-name>
+ln -s "$AGENT_SKILLS/<skill-name>" ~/.claude/skills/<skill-name>
 ```
 
 Check it resolves to a Skill:
@@ -61,7 +62,7 @@ ls ~/.claude/skills/<skill-name>/SKILL.md
 Because Skills are symlinks, pulling the latest changes updates every installed Skill:
 
 ```bash
-cd ~/projects/agent-skills
+cd "$AGENT_SKILLS"
 git pull
 ```
 

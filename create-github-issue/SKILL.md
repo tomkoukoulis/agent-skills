@@ -11,7 +11,7 @@ Create one GitHub issue per problem or suggestion, with a clear title, what is w
 
 ## Rules
 
-- **Start every title with the affected package.** Each title begins with `(Affects: <package-name>)`, where `<package-name>` is the package the issue affects, written as its folder with a trailing slash, for example `api/`. If the issue affects several packages, list them separated by commas.
+- **Start every title with the name of the affected package.** Each title begins with `(Affects: <package-name>)`, where `<package-name>` is the name of the package the issue affects. If the issue affects several packages, list them separated by commas.
 - **Check for duplicates first.** For each title, run both checks in step 2 before creating anything: search the repo's open and closed issues, and check the full list of issues. If either covers the same problem, don't create another: skip it, report its number, and create the rest.
 - **Use only labels the repo already has.** Check them in step 3. Don't invent a label, and leave a label off when none fits.
 - **Never close, edit or comment on an existing issue** unless the user asks for that issue by number.
@@ -88,12 +88,12 @@ echo "$urls_file"
 
 The command empties the saved-URLs file, so URLs left by an earlier run are not reported in this one, and prints its path. Shell variables don't carry over between Bash calls, so copy that literal path into the append, the report and the cleanup, in place of `<saved-URLs path>`. Don't rely on `$urls_file` in a later call.
 
-For each issue, set the title and write the body with quoted heredocs, so backticks, `$` and quotes stay as plain text. The title is one line, for example `(Affects: api/) Session expiry is not checked on reconnect`:
+For each issue, set the title and write the body with quoted heredocs, so backticks, `$` and quotes stay as plain text. The title is one line, for example `(Affects: api) Session expiry is not checked on reconnect`:
 
 Pass `--label` only when a label from step 3 fits. Set `label_args=(--label "<label>")` for that label, or `label_args=()` when none fits, so the issue is created with no label:
 
 ```bash
-package="<package-name>"   # replace with the package, for example api/
+package="<package-name>"   # replace with the package name, for example api
 title=$(cat <<'TITLE_END'
 <title>
 TITLE_END

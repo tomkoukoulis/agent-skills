@@ -1,6 +1,6 @@
 ---
 name: improve-code-readability
-description: Make existing code easier to read without changing what it does. Use when the user asks to make code readable, clearer, cleaner or self-explanatory, to tidy or simplify a module, to remove unnecessary comments, names or constants, or to review code for readability. Stops first if test coverage is lacking, and never fixes bugs or writes tests. Covers names, comments, functions, variables, constants, types and data shapes, following Martin Fowler's refactoring ideas and readability research. Draft: built from a worked example, not yet tested on other code.
+description: Make existing code easier to read without changing what it does. Use when the user asks to make code readable, clearer, cleaner or self-explanatory, to tidy or simplify a module, to remove unnecessary comments, names or constants, or to review code for readability. Stops first if test coverage is lacking, and never fixes bugs or writes tests. Covers names, comments, functions, variables, constants, types and data shapes, following Martin Fowler's refactoring ideas and readability research. Draft, not yet tested on other code.
 ---
 
 # Improve Code Readability
@@ -17,21 +17,21 @@ Make the code say what it does, so a reader can follow it without a comment, a d
 4. **Name the rule, not the number, when the rule could change.** A limit that the product or a regulator sets, such as a maximum batch size or participant count, deserves a name, especially if other code or tests refer to it. A physical or mathematical constant that cannot change, such as the limits of latitude (90 and 180), stays as a plain literal in the code that uses it, because naming it adds indirection without adding meaning.
 5. **Do not add a layer that nothing needs yet.** Fowler calls unused generality *Speculative Generality*. A type alias, constant or helper used once, with no second use planned, is usually that.
 6. **Keep the names external systems use.** Field names in data shapes, API payloads, database columns and CLI flags are part of the contract. Improve their documentation, not their names, unless the user agrees to a breaking change.
-7. **Do not change behaviour, and do not fix bugs.** If you find a bug while reading, stop, change nothing, and tell the user what you found and where.
+7. **Do not change behaviour, and do not fix bugs.** If you find a bug while reading a file, change nothing in that file, tell the user what you found and where, and do not continue with that file.
 8. **Do not write tests.** This skill changes how code reads. If the code lacks tests, the coverage gate below stops the work. It does not create them.
-9. **Keep every fact a reader needs.** Rewriting a docstring or comment often drops a sentence that states real behaviour, such as "a tool error is sent back to the model so it can retry". Before you delete a sentence, check whether it is a fact. If it is, move it to the name or comment it belongs to, and do not lose it. Readers need it more than a shorter docstring.
-10. **Keep names that tests import or patch.** A private name such as `_unwrap`, or a module attribute such as `MCPToolset` that tests monkeypatch, is part of how the code is tested. Renaming it breaks the tests and tells you nothing about readability. Keep it, and improve its docstring instead.
+9. **Keep every fact a reader needs.** Rewriting a docstring or comment often drops a sentence that states real behaviour, such as a note that a failed call is retried. Before you delete a sentence, check whether it is a fact. If it is, move it to the name or comment it belongs to, and do not lose it. Readers need it more than a shorter docstring.
+10. **Keep names that tests import or patch.** A private name, or a module-level name that tests replace or patch, is part of how the code is tested. Renaming it breaks the tests and tells you nothing about readability. Keep it, and improve its documentation instead.
 11. **Do not reassign a parameter to a new meaning.** `url = url if url is not None else default()` makes the reader track two meanings for one name. Use a new local name, such as `server_url`.
-12. **Docstrings are not free.** In a pydantic model, a class docstring becomes a `description` in the JSON Schema. If that schema is sent to a language model, the docstring changes what the model sees. Treat it as a behaviour change and report it.
+12. **Docstrings are not free.** If a docstring or comment feeds generated output, such as a JSON Schema description, API documentation or a prompt sent to a language model, changing it changes that output. Treat it as a behaviour change and report it.
 13. **Substance over length.** More lines is not a problem in itself. Extracting a named step is worth doing when it makes a rule visible. Shortening the file is not a goal. Ousterhout's test (*A Philosophy of Software Design*) is depth: a module or function should give the reader a simple interface in return for hidden complexity. Shallow helpers, whose interface is as complicated as their body, make a reader jump between places and make the code harder to read.
 14. **Helpers carry their own rules, so test them.** Each helper you extract is a place where a rule can break. Before you rely on a helper, check that the tests exercise both sides of its branches. If they don't, report the gap. Do not write the tests.
 15. **Comments on constants must match the code.** A comment that describes a constant as "per run shown" when the code multiplies it by a limit is worse than no comment. Check every comment against the expression it describes.
-16. **Replace sentinel defaults with named sentinels.** A default such as `"x"` in `getattr` looks like a value. Use a named sentinel object, such as `_MISSING = object()`, so that "missing" is distinct from every real value.
-17. **Prefer real types to `Any`.** If the type of a parameter or return value is known, say so. `Any` hides what the reader needs to know.
-18. **Check every factual claim you write.** A new comment or docstring is a claim about the code or the library. Check it against the source before you keep it. In the harness experiment, a comment said one exception was a subclass of another, and a docstring said an error message was safe to show a user. Both were wrong. Check exception hierarchies, return values and error text by running them, not from memory.
-19. **Merge duplicate call sites only when the output is the same.** Several copies of one call with the same shape can become one helper. Before you merge them, check that every argument the old copies left out gets the same result when the helper passes `None` or a default. In the harness, the activity-feed helper was equal to the old dicts only because the feed treats a missing key and a `None` value the same way.
+16. **Replace sentinel defaults with named sentinels.** A default such as `"x"` looks like a value. Use a named sentinel that no real value can equal, so that "missing" is distinct from every real value.
+17. **Prefer real types to catch-all types.** If the type of a parameter or return value is known, say so. Catch-all types such as `Any` or `object` hide what the reader needs to know.
+18. **Check every factual claim you write.** A new comment or docstring is a claim about the code or the library. Check it against the source before you keep it. A comment once said one error type was a subclass of another, and a docstring said an error message was safe to show a user. Both were wrong. Check error hierarchies, return values and error text by running them, not from memory.
+19. **Merge duplicate call sites only when the output is the same.** Several copies of one call with the same shape can become one helper. Before you merge them, check that every argument the old copies left out gets the same result when the helper passes `None` or a default. For example, a helper matches the old copies only if the consumer treats a missing key and a `None` value the same way.
 20. **Keep side-effecting duplicates and report them.** If the same call runs twice and each run has a side effect, such as a network fetch or a logged warning, do not merge the two calls during a readability change. Report the duplication and let the user decide, because merging changes behaviour.
-21. **Order-dependent handlers need a comment that matches the hierarchy.** When `except` clauses depend on order, the comment must state the real subclass relation, not a guess about it. Check it with `issubclass` or the class's `__mro__`.
+21. **Order-dependent handlers need a comment that matches the real relation.** When the order of handlers or conditions matters, the comment must state the real relation between the cases, not a guess. Check it against the language's type hierarchy or by running the code.
 
 ## Coverage gate
 
@@ -69,9 +69,9 @@ Run the suite on the code you are changing, not on a copy with other changes in 
    - *Introduce Explaining Variable*, for a long expression.
    - *Inline Variable* or *Inline Function*, when a name adds nothing.
    - Move a long literal, such as a description string, out of the line that uses it, when it makes that line hard to scan.
-6. Compare the public output before and after, not just the tests. For data shapes, compare the generated JSON Schema or API output, ignoring `description` keys if you only want to see structural changes, and report the description changes separately. Diff the source too, and confirm that every changed line is a name, a comment, a docstring or a formatting change. Any other change is a behaviour change, and you should revert it.
+6. Compare the public output before and after, not just the tests. For data shapes, compare the generated schema or API output, ignoring description fields if you only want to see structural changes, and report the description changes separately. Diff the source too, and confirm that every changed line is a name, a comment, a docstring or a formatting change. Any other change is a behaviour change, and you should revert it.
 7. Check for lost facts. For every sentence removed from a comment or docstring, find where the same fact now lives. If it lives nowhere, put it back.
-8. If you find a bug at any point, stop, leave the code as it is, and report the bug and where it is. Do not fix it.
+8. If you find a bug at any point, stop work on that file, leave its code as it is, and report the bug and where it is. Do not fix it.
 9. Stop when the next change would not make the code clearer. Readability is not the goal of fewer lines, and not every name is needed.
 
 ## Check
@@ -91,29 +91,21 @@ Run the suite on the code you are changing, not on a copy with other changes in 
 - Every new helper is deep: it hides a rule or a piece of complexity that a reader would otherwise have to hold in their head. A helper that only shortens a function, and whose body is as clear as its name, is shallow. Inline it.
 - Every name matches what the code does. "Keep" means the first value wins; "apply" or "update" means the latest value wins.
 - Every factual claim in a new comment or docstring was checked against the source or the library.
+- Every new comment and docstring was re-read as a reviewer would read it, before the report.
 - Every merged call site gives the same output as the copies it replaced, including for missing or `None` arguments.
 - Every side-effecting duplicate that remains is reported, not silently merged.
 
 ## Report
 
-Give the user a short list: each change, what it was, what it is now, and why. Name anything you chose not to change and why. Say which checks ran.
+For each file changed:
+1. The file path, and its line count before and after.
+2. A unified diff of the change.
+3. One line on why the change makes the code clearer.
 
-## Worked example
-
-Two experiments, both from the `meet_me_halfway_harness_tom` package. The experiment files are local and untracked, under `experiments/`, so the paths below are not in the repository.
-
-- **`schemas.py` (39 lines, pydantic).** The first draft named every constant and added two type aliases. Review removed the latitude and longitude constants and the aliases, because each was used once and the names added nothing. It kept the participant limits, the preference limit and the long place-id description. Field names stayed the same. The schema tests passed, and the JSON Schema matched the original except for added class docstrings, which become model descriptions. Lesson: check docstring changes in any model sent to a language model.
-- **`mcp_tools.py` (56 lines).** Renamed a reassigned `url` parameter to `server_url`, moved the `_unwrap` comment into a docstring, and shortened the module docstring. All 140 tests passed, and coverage stayed at 100% line and branch. Lesson: the module docstring dropped a fact that the MCP tool-retry behaviour depends on ("a tool error is sent back to the model so it can retry"). Move that fact next to the constant it describes, `MCP_TOOL_RETRIES`, rather than deleting it. A long log line (106 characters) was left unwrapped. Lesson: a passing suite does not catch lost facts, so do the sentence-by-sentence check.
-
-- **`observability.py` (236 lines, Langfuse tracing and activity feed).** The rewrite split the 90-line fetch loop into named steps, replaced a `"x"` sentinel with `_MISSING`, and moved the merge rules into `_merge_by_trace` and `_fill_gaps`. All 140 tests passed, and no public name changed. Review found four things to fix, which are now principles above: a helper named `_keep_error` actually overwrote the value (last error wins), so it should have been named as an update; a constant's comment described the wrong formula; some helpers were typed as `Any`; and four branches of the new helpers had no test. The rewrite is 320 lines against 236. That is acceptable, because the extra lines are named steps with rules, but only the helpers that hide a rule earn their place.
-
-- **`harness.py` (349 lines, agent run and error mapping).** The rewrite split `run()` into three paths (mock, untraced and traced), merged five copies of the activity-feed call into one helper, and moved the flush and trace-id logic into small helpers. All 143 tests passed on the fix branch, with 100% line and branch coverage. Review found two errors in new text: a comment claimed one exception subclassed another (it doesn't; the real rule is that the specific errors come before `ModelAPIError`), and a docstring said an error message was safe to show users, which some messages are not. Both are now principles above. The rewrite also found a side-effecting duplicate, a Langfuse prompt fetched twice in one traced run, which it reports rather than merges. The gate initially failed on `DEFAULT_MODEL`. A fix on another branch, `tomkoukoulis-20261130-2-harness-empty-env-fallback`, adds the test, and running the suite there cleared the gate. Lesson: check other branches before reporting a gap.
-
-Also from these runs: the `config.py` check found a bug (unused constants with a default that disagrees with `observability.py`), so the skill stopped there. The `harness_tom` package's own pytest config lacks `asyncio_mode=auto`, so a plain `pytest` run fails 33 async tests on unchanged code. Under this skill, report that rather than fixing it.
+Then list the coverage figures per file and the tests run, with the commit tested. Also list each fact removed from a comment or docstring and where it now lives, anything you chose not to change and why, and any bug found but not fixed.
 
 ## Sources
 
 - Martin Fowler, *Refactoring* (comments as a smell; Inline Variable, Inline Function, Introduce Explaining Variable, Extract Function, Rename; Speculative Generality).
 - Dustin Boswell and Trevor Foucher, *The Art of Readable Code*.
 - Raymond P.L. Buse and Westley Weimer, "A Metric for Software Readability" (2008/2010), on what human readers judge readable.
-- Fowler's *Code Craftsmanship* material and other readability work are not yet covered here. Add them only after reading them.
