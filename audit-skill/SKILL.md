@@ -35,7 +35,6 @@ For each proposed change, specify:
 - Where in the file it would go (section heading or line context).
 - A unified `diff` (`-` for old lines, `+` for new ones) with surrounding context lines; for edits within a line, also highlight the exact characters or words changed.
 
-Keep edits surgical. Prefer editing, tightening, or replacing flawed lines over appending new ones. Do not rewrite sections that already work well or enforce arbitrary heading names.
 Keep edits surgical and `SKILL.md` lean: Prefer editing, tightening, or replacing flawed lines over appending new ones, and move bulky examples into `references/`. Do not rewrite sections that already work well or enforce arbitrary heading names.
 
 ### 3. Confirmation Prompt
