@@ -88,7 +88,7 @@ echo "$urls_file"
 
 The command empties the saved-URLs file, so URLs left by an earlier run are not reported in this one, and prints its path. Shell variables don't carry over between Bash calls, so copy that literal path into the append, the report and the cleanup, in place of `<saved-URLs path>`. Don't rely on `$urls_file` in a later call.
 
-For each issue, set the title and write the body with quoted heredocs, so backticks, `$` and quotes stay as plain text. The title is one line, for example `(Affects: api/) Session expiry is not checked on reconnect`:
+For each issue, set the title and write the body with quoted heredocs, so backticks, `$` and quotes stay as plain text. The title is one line, for example `(Affects: api) Session expiry is not checked on reconnect`:
 
 Pass `--label` only when a label from step 3 fits. Set `label_args=(--label "<label>")` for that label, or `label_args=()` when none fits, so the issue is created with no label:
 

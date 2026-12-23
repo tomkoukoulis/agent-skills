@@ -8,7 +8,7 @@ A shared collection of Claude Code Skills for software engineering work. Each Sk
 - This repository cloned locally, at any path you choose. The examples below call that path `$AGENT_SKILLS`:
 
   ```bash
-  export AGENT_SKILLS=<path-to-agent-skills>
+  export AGENT_SKILLS="/path/to/agent-skills"
   git clone https://github.com/tomkoukoulis/agent-skills.git "$AGENT_SKILLS"
   ```
 
