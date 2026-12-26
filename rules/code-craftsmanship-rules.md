@@ -1,6 +1,6 @@
 Note: Tom added these rules
 
-# Readability rules for new code
+# Code craftsmanship rules for new code
 
 Draft for moving into `.claude/rules/`. Covers code Claude writes from scratch. For reviewing or tidying existing code, use the `improve-code-readability` skill instead.
 
@@ -60,7 +60,39 @@ More lines is not a problem in itself. Extract a named step when it makes a rule
 
 When a helper holds a rule with branches, give it a test that covers both sides. A helper with no test is a place where the rule can silently break.
 
-## 15. Keep it simple
+## 15. Use the domain's words
+
+Name things with the vocabulary the business uses for them (`policy`, `claim`, `shipment`), not generic stand-ins (`item`, `record`, `obj`). When the code has two names for one concept, pick the domain's name and use it everywhere. Rule 7 still applies to external names.
+
+## 16. Each business rule lives in one place (DRY, with limits)
+
+When the same business rule or piece of knowledge is written in two places, a later change will miss one of them. Give it one authoritative home and call it from there.
+
+DRY is about knowledge, not identical text. Two lines that look alike but serve different purposes stay separate, because merging them couples unrelated things. Wait for a real second use before extracting, in line with rule 5. Visible duplication is cheaper than an abstraction that the wrong use case has to bend around.
+
+## 17. Keep units independent
+
+A reader should be able to understand a function without reading the rest of the module. Pass in what a function needs rather than reading global state or module-level singletons. Keep the effects of a change inside one place where you can.
+
+## 18. Ask objects to act, don't reach into them
+
+Prefer `order.cancel()` over pulling fields out of an object and deciding for it. Do not chain through several collaborators (`a.b().c().d`); talk only to direct collaborators, so the reader does not have to hold the whole structure in their head.
+
+Plain data (dataclasses, dicts or payloads that are only read) can be inspected directly. Do not add methods to a data record just to avoid reading its fields.
+
+## 19. Fail loudly on broken assumptions
+
+Assert the preconditions and invariants a function depends on, and raise on bad input rather than returning a value that looks valid. A reader can then see what the function assumes. Do not catch an error just to hide it. Use assertions for programmer errors; validate external input explicitly, and use named sentinels (rule 9) for "missing".
+
+## 20. Exceptions are for unexpected failures
+
+Use exceptions for failures the caller did not expect. Ordinary outcomes, such as "not found" in a normal lookup, should be returned as an explicit result (a named sentinel or a typed result) so that the reader sees them in the signature.
+
+## 21. Wrap a third party only when it is likely to change
+
+Hide a third-party library, service or vendor behind your own interface only when it is likely to be swapped, and keep that interface small. Otherwise call it directly. A wrapper written "in case" is exactly the indirection that rule 22 rules out, and it adds a layer that every future reader must learn.
+
+## 22. Keep it simple
 
 Prioritise readability, simplicity and maintainability over architectural sophistication and code minimisation. Strongly avoid overengineering. Do not add complexity just because it follows a convention, pattern or widely recommended practice.
 
@@ -87,3 +119,5 @@ If straightforward code is enough, use it.
 Simplicity is not the same as fewer lines. Readable, explicit 30-line code is better than an opaque 10-line implementation. The goal is the least unnecessary complexity, not the least code. When in doubt, choose the boring, obvious solution.
 
 **Precedence:** this section overrides any conflicting guidance, including the "deletion beats addition" and "the shortest working diff wins" rules in the ponytail skill. Where those say to write less code and this section says to write clearer code, follow this section.
+
+Within this file, rule 22 wins over rules 15 to 21. If applying a principle would add a layer, abstraction, wrapper or indirection that the questions above reject, do not apply it.
