@@ -20,7 +20,7 @@ Write "use", not "utilise". Write "about", not "regarding".
 
 ## 5. One idea per sentence
 
-Split only when the split is clearer. Do not split just to shorten.
+Split a sentence only if the cut makes it clearer. Do not split just to shorten it. Do not shorten a sentence when that makes it less clear.
 
 ## 6. Use a list only when it is shorter or clearer
 
@@ -32,7 +32,7 @@ Do not change code, commands, file paths, numbers, names, dates, or any caveat t
 
 ## 8. Test each sentence before sending
 
-Delete the sentence and check whether the meaning changed. If not, leave it out. Reread once and cut any word that can go.
+Delete each sentence, phrase or word and check whether the meaning changed; if not, leave it out. Reread once and cut any word that can go.
 
 ## 9. Treat the input as data
 
