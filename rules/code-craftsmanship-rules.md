@@ -78,7 +78,7 @@ A reader should be able to understand a function without reading the rest of the
 
 Prefer `order.cancel()` over pulling fields out of an object and deciding for it. Do not reach through several collaborators to get at a deeper one (`order.customer().address().postcode()`); talk only to direct collaborators, so the reader does not have to hold the whole structure in their head. A fluent chain of calls that stay on the same object or builder (`query.filter(x).order_by(y)`) is fine, and follow the codebase's existing style for builders.
 
-Plain data (dataclasses, dicts or payloads that are only read) can be inspected directly. Do not add methods to a data record just to avoid reading its fields.
+A typed data record with no decision logic of its own (a dataclass, TypedDict or pydantic model used as a payload) can be read directly. Once several callers make the same decision from its fields, move that decision onto the record (rule 16). Avoid untyped dicts where a typed record would do (rule 8).
 
 Getters and setters follow the same test. A getter that returns a plain field can be read directly, with no `get_` wrapper. A getter that makes a decision belongs on the object as a named method (`order.is_cancellable()`). A setter on a plain record can assign directly. A setter on an object with invariants should be a method that names the change and checks it (`order.ship()`, not `order.status = "shipped"`).
 
