@@ -1,6 +1,6 @@
 ---
 name: resolve-github-pr-threads
-description: Resolve the review threads on a GitHub pull request whose findings are fixed in the commit that is pushed, and leave the rest open. Use when the user asks to resolve comments or review threads on a PR, usually after pushing fixes, for example "fix the issues, resolve the relevant comments, and re-review".
+description: Resolve the review threads on a GitHub pull request whose findings are fixed in the commit that is pushed, and leave the rest open. Use when the user asks to resolve comments or review threads on a PR, usually after the fixes are pushed, for example "resolve the comments on PR 12, the fixes are pushed". Do NOT use to fix code (fix it first, then use this skill), to review a PR (use review-github-pr), or to file issues (use create-github-issue).
 ---
 
 # Resolve GitHub PR Threads
@@ -127,13 +127,14 @@ The block exits nonzero when the thread isn't in the open list, the login lookup
   body=$(printf 'Fixed in `%s`: %s' "$sha" "$what")
   ```
 
-  If several commits made it, use `body=$(printf 'Fixed in several commits: %s' "$what")` instead. Run the reply template, and chain the resolve after its `fi` with `&&` in the same call, so the thread is resolved only when the reply succeeded or was already there. A thread whose reply failed or wasn't found stays open and goes in the report. A thread that already has the reply is still resolved:
+  If several commits made it, use `body=$(printf 'Fixed in several commits: %s' "$what")` instead. Use the reply template above, but end it with the resolve call, in the same Bash command. Replace the template's last line, `fi`, with the following, so the resolve runs only when the reply branch exited zero (the reply was posted, or it was already there):
   ```bash
-  gh api graphql -f query='
+  fi && gh api graphql -f query='
   mutation($id: ID!) {
     resolveReviewThread(input: {threadId: $id}) { thread { isResolved } }
   }' -f id="$thread_id"
   ```
+  Never run the resolve in a separate call: a thread whose reply failed or wasn't found must stay open and go in the report.
 - **Fixed in another PR**: `body="Fix is in [PR #<N>](<PR url>), which is still open. Leaving this open."` Run the reply template. Don't resolve.
 - **Deliberately not changed**, when you can ask the user: `body="Not changing this: <reason>. Leaving it open for a decision."` Run the reply template, and ask the user before resolving. When the run can't ask, post nothing; put the reason and this text in the report.
 - **Not fixed, or unsure**: post nothing. Leave the thread open, and list it in the report with the reason.
