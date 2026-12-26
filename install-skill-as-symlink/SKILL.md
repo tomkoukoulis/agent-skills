@@ -1,18 +1,18 @@
 ---
 name: install-skill-as-symlink
-description: Install a Claude Code Skill from the central skill repository by symlinking it into ~/.claude/skills/. Use when the user asks to install, add, register, or link a Skill, including short requests like "install <skill-name>" or "install <skill-name> skill".
+description: Install a Skill from the central skill repository by symlinking it into ~/.claude/skills/. Use when the user asks to install, add, register, or link a Skill, including short requests like "install <skill-name>" or "install <skill-name> skill".
 ---
 
 # Install Skill as Symlink
 
 ## Objective
 
-Make Skills from the central Git repository available to Claude Code through symlinks.
+Make Skills from the central Git repository available through symlinks.
 
 ## Locations
 
 - Source repository: the parent directory of this Skill's real path. Find it with `readlink -f ~/.claude/skills/install-skill-as-symlink` and take that path's parent. If the link is missing or does not resolve, ask the user for the repository path. Never assume a default location.
-- Claude Skills directory: ~/.claude/skills/
+- Skills directory: ~/.claude/skills/
 
 ## Workflow
 
