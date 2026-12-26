@@ -74,6 +74,8 @@ DRY is about knowledge, not identical text. Two lines that look alike but serve 
 
 A reader should be able to understand a function without reading the rest of the module. Pass in what a function needs rather than reading global state or module-level singletons. Keep the effects of a change inside one place where you can.
 
+Give each unit one reason to change. If a function or class changes for two unrelated reasons, split it along that line. Prefer composition over inheritance: use inheritance only when a subtype is genuinely a kind of its base and every caller can use it that way, and never to share code alone.
+
 ## 18. Ask objects to act, don't reach into them
 
 Prefer `order.cancel()` over pulling fields out of an object and deciding for it. Do not reach through several collaborators to get at a deeper one (`order.customer().address().postcode()`); talk only to direct collaborators, so the reader does not have to hold the whole structure in their head. A fluent chain of calls that stay on the same object or builder (`query.filter(x).order_by(y)`) is fine, and follow the codebase's existing style for builders.
