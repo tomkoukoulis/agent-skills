@@ -2,7 +2,7 @@ Note: Tom added these rules
 
 # Code craftsmanship rules for new code
 
-Draft for moving into `.claude/rules/`. Covers code Claude writes from scratch. For reviewing or tidying existing code, use the `improve-code-readability` skill instead.
+Covers code written from scratch. For reviewing or tidying existing code, use the `improve-code-readability` skill instead.
 
 ## 1. Names carry the meaning
 
@@ -73,6 +73,8 @@ DRY is about knowledge, not identical text. Two lines that look alike but serve 
 ## 17. Keep units independent
 
 A reader should be able to understand a function without reading the rest of the module. Pass in what a function needs rather than reading global state or module-level singletons. Keep the effects of a change inside one place where you can.
+
+Give each unit one reason to change. If a function or class changes for two unrelated reasons, split it along that line. Prefer composition over inheritance: use inheritance only when a subtype is genuinely a kind of its base and every caller can use it that way, and never to share code alone.
 
 ## 18. Ask objects to act, don't reach into them
 
