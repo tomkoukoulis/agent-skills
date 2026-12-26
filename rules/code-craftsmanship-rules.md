@@ -76,7 +76,7 @@ A reader should be able to understand a function without reading the rest of the
 
 ## 18. Ask objects to act, don't reach into them
 
-Prefer `order.cancel()` over pulling fields out of an object and deciding for it. Do not chain through several collaborators (`a.b().c().d`); talk only to direct collaborators, so the reader does not have to hold the whole structure in their head.
+Prefer `order.cancel()` over pulling fields out of an object and deciding for it. Do not reach through several collaborators to get at a deeper one (`order.customer().address().postcode()`); talk only to direct collaborators, so the reader does not have to hold the whole structure in their head. A fluent chain of calls that stay on the same object or builder (`query.filter(x).order_by(y)`) is fine, and follow the codebase's existing style for builders.
 
 Plain data (dataclasses, dicts or payloads that are only read) can be inspected directly. Do not add methods to a data record just to avoid reading its fields.
 
