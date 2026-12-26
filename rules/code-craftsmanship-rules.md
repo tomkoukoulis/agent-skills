@@ -32,13 +32,13 @@ A helper should hide a rule or real complexity, so the reader does not have to h
 
 Field names in API payloads, data shapes, database columns and CLI flags are part of a contract. Choose them carefully when you create them, and do not rename them later without agreement.
 
-## 8. Types over `Any`
+## 8. Types over dynamic values
 
-Annotate parameters and return values with the real type. Do not use `Any` where the type is known.
+Declare parameters and return values with their real types. Do not use catch-all types (such as `Any`, `object` or an untyped map) where the type is known.
 
 ## 9. Use named sentinels
 
-When a value can be "missing", use a named sentinel object (such as `_MISSING = object()`), not a value that looks real (such as `"x"`).
+When a value can be "missing", use a named sentinel (a unique constant that exists only to mean "missing", such as `MISSING`), not a value that looks real (such as `""`, `0` or `"x"`).
 
 ## 10. Do not reassign a parameter to a new meaning
 
@@ -50,7 +50,7 @@ Every comment and docstring is a claim about the code or a library. Check it aga
 
 ## 12. Docstrings can be part of the behaviour
 
-In a pydantic model, a class docstring becomes the JSON Schema `description`, which a language model may read. Treat its wording as a contract.
+Where a tool exports a type's docstring as a schema description (for example, a model class whose docstring becomes the JSON Schema `description`, which a language model may read), the wording is part of the behaviour. Treat it as a contract.
 
 ## 13. Depth over length
 
@@ -78,9 +78,9 @@ A reader should be able to understand a function without reading the rest of the
 
 Prefer `order.cancel()` over pulling fields out of an object and deciding for it. Do not reach through several collaborators to get at a deeper one (`order.customer().address().postcode()`); talk only to direct collaborators, so the reader does not have to hold the whole structure in their head. A fluent chain of calls that stay on the same object or builder (`query.filter(x).order_by(y)`) is fine, and follow the codebase's existing style for builders.
 
-A typed data record with no decision logic of its own (a dataclass, TypedDict or pydantic model used as a payload) can be read directly. Once several callers make the same decision from its fields, move that decision onto the record (rule 16). Avoid untyped dicts where a typed record would do (rule 8).
+A typed data record with no decision logic of its own (a struct, record type, dataclass or similar payload type) can be read directly. Once several callers make the same decision from its fields, move that decision onto the record (rule 16). Avoid untyped maps where a typed record would do (rule 8).
 
-Getters and setters follow the same test. A getter that returns a plain field can be read directly, with no `get_` wrapper. A getter that makes a decision belongs on the object as a named method (`order.is_cancellable()`). A setter on a plain record can assign directly. A setter on an object with invariants should be a method that names the change and checks it (`order.ship()`, not `order.status = "shipped"`).
+Getters and setters follow the same test. A getter that returns a plain field can be read directly, with no wrapper method that only passes the field through. A getter that makes a decision belongs on the object as a named method (`order.is_cancellable()`). A setter on a plain record can assign directly. A setter on an object with invariants should be a method that names the change and checks it (`order.ship()`, not `order.status = "shipped"`).
 
 ## 19. Fail loudly on broken assumptions
 
