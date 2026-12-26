@@ -2,7 +2,7 @@ Note: Tom added these rules
 
 # Code craftsmanship rules for new code
 
-Draft for moving into `.claude/rules/`. Covers code Claude writes from scratch. For reviewing or tidying existing code, use the `improve-code-readability` skill instead.
+Covers code written from scratch. For reviewing or tidying existing code, use the `improve-code-readability` skill instead.
 
 ## 1. Names carry the meaning
 
