@@ -39,7 +39,7 @@ The verdict and the event you send can differ: see "Choose the event" in step 5.
 
 ### 2. Review
 
-- Read the PR title, body, diff and the repo rules that apply to it, such as `CLAUDE.md` and `.claude/rules/` in the PR's repository.
+- Read the PR title, body, diff and the repo rules that apply to it, such as instruction files in the PR's repository (e.g. `CLAUDE.md`, `.claude/rules/`).
 - Find the issues. When the `code-review` skill is available, run it **without `--comment`**, because `--comment` posts each finding as a separate review. Use its findings as input and check each one yourself before keeping it.
 - For each finding, note the file, the line on the PR's head side, how serious it is (blocking or not), and a comment that states the problem, a concrete case where it goes wrong, and a fix.
 

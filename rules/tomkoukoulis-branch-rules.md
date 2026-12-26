@@ -4,8 +4,8 @@ Note: Tom added these rules
 
   Before you create a worktree or a branch, work out which teammate asked for the work:
 
-  - If the user's first name is Tom or Francesco, that is the teammate. Use their GitHub login and `--author` value from CLAUDE.md: `tomkoukoulis` for Tom, `mjs2020` for Francesco.
-  - For anyone else, ask the user for their GitHub login and full name, and for their `users.noreply.github.com` address if they are not in CLAUDE.md's list.
+  - If the user's first name is Tom or Francesco, that is the teammate. Use their GitHub login and `--author` value from the repo's instructions file (e.g. CLAUDE.md): `tomkoukoulis` for Tom, `mjs2020` for Francesco.
+  - For anyone else, ask the user for their GitHub login and full name, and for their `users.noreply.github.com` address if they are not in the instructions file's list.
 
   The GitHub login sets the branch prefix in section 1.
 
@@ -26,7 +26,7 @@ Note: Tom added these rules
 
 ## 2. Stacking on an open branch
 
-  CLAUDE.md says to create the worktree from `origin/main`, rebase on `origin/main`, and open the pull request against `main`. Name the branch by section 1 in every case, even when CLAUDE.md's example shows `<task>` without a format.
+  The instructions file (e.g. CLAUDE.md) says to create the worktree from `origin/main`, rebase on `origin/main`, and open the pull request against `main`. Name the branch by section 1 in every case, even when that file's example shows `<task>` without a format.
   If the work changes a branch that has an open pull request, stack on that branch instead:
 
   - Create the new branch from the parent branch: `git worktree add .claude/worktrees/<task> -b <branch> origin/<parent-branch>`.

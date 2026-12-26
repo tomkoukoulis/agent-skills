@@ -1,6 +1,6 @@
 ---
 name: install-skill-as-symlink
-description: Install a Skill from the central skill repository by symlinking it into ~/.claude/skills/. Use when the user asks to install, add, register, or link a Skill, including short requests like "install <skill-name>" or "install <skill-name> skill".
+description: Install a Skill from the central skill repository by symlinking it into ~/.claude/skills/. Use when the user asks to install, register, or link a Skill, including short requests like "install <skill-name>" or "install <skill-name> skill". Do NOT use to create or edit a Skill, or to install plugins or MCP servers.
 ---
 
 # Install Skill as Symlink
@@ -34,6 +34,7 @@ Display three sections:
 ### 3. Determine what to install
 
 - If the user specifies a Skill, select only that Skill.
+- If the named Skill is not a valid Skill in the source repository, report that, list the valid Skill names, and install nothing for it.
 - If the user requests all Skills, select all valid Skills that are not already installed.
 - If no specific Skill is requested, ask which Skills they want to install.
 - Never install anything without explicit user confirmation.
