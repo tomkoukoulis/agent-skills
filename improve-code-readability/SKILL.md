@@ -92,7 +92,7 @@ Run the suite on the code you are changing, not on a copy with other changes in 
 - Every remaining comment explains why, or documents a public contract.
 - Each new name is used more than once, or it says something the expression does not.
 - No universal constant or literal is hidden behind a name that adds nothing.
-- Principles 6, 10, 11, 19 and 20 hold for every edit.
+- Principles 6 (external names), 10 (test-patched names), 11 (no parameter reuse), 19 (merge only same knowledge) and 20 (keep side-effecting duplicates) hold for every edit.
 - Tests pass, or you state which checks you could not run.
 - Every fact removed from a comment or docstring is stated somewhere else, or was not a fact.
 - Every changed source line is a name, comment, docstring or formatting change.
