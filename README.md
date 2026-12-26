@@ -1,6 +1,6 @@
 # Software Engineering Skills
 
-A shared collection of Skills for software engineering work. Each Skill is a directory containing a `SKILL.md` file. Rather than copying Skills into `~/.claude/skills/`, you install them as **symlinks** that point back to this repository, so every Skill stays up to date with `git pull`.
+A shared collection of Skills for software engineering work. Each Skill is a directory containing a `SKILL.md` file. Rather than copying Skills into the skills folder eg. `~/.claude/skills/`, you install them as **symlinks** that point back to this repository, so every Skill stays up to date with `git pull`.
 
 ## Prerequisites
 
