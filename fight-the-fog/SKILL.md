@@ -1,6 +1,6 @@
 ---
 name: fight-the-fog
-description: Rewrite text to the fewest words that keep the same meaning and the truth. Use when the user asks to fight the fog, make something shorter or tighter, or cut wordiness, and when reviewing a draft reply, report, PR description, commit message or document for wordiness. Do NOT use to tidy code or comments (use improve-code-readability), or to change facts, claims or tone.
+description: Rewrite text to the fewest words that keep the same meaning and the truth. Use when the user asks to fight the fog, make something shorter or tighter, or cut wordiness, and when reviewing a draft reply, report, PR description, commit message or document for wordiness. Do NOT use to tidy or restructure code (use improve-code-readability), or to change facts, claims or tone.
 ---
 
 # Fight the Fog
