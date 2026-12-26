@@ -29,9 +29,11 @@ Make the code say what it does, so a reader can follow it without a comment, a d
 16. **Replace sentinel defaults with named sentinels.** A default such as `"x"` looks like a value. Use a named sentinel that no real value can equal, so that "missing" is distinct from every real value.
 17. **Prefer real types to catch-all types.** If the type of a parameter or return value is known, say so. Catch-all types such as `Any` or `object` hide what the reader needs to know.
 18. **Check every factual claim you write.** A new comment or docstring is a claim about the code or the library. Check it against the source before you keep it. A comment once said one error type was a subclass of another, and a docstring said an error message was safe to show a user. Both were wrong. Check error hierarchies, return values and error text by running them, not from memory.
-19. **Merge duplicate call sites only when the output is the same.** Several copies of one call with the same shape can become one helper. Before you merge them, check that every argument the old copies left out gets the same result when the helper passes `None` or a default. For example, a helper matches the old copies only if the consumer treats a missing key and a `None` value the same way.
+19. **Merge duplicate call sites only when they hold the same knowledge and the output is the same.** Duplicated text is not always duplicated knowledge. Two similar lines that serve different purposes stay separate, because merging couples unrelated code. Visible duplication is cheaper than an abstraction that the wrong use case has to bend around. Several copies of one call with the same shape can become one helper when they apply one rule. Before you merge them, check that every argument the old copies left out gets the same result when the helper passes `None` or a default. For example, a helper matches the old copies only if the consumer treats a missing key and a `None` value the same way.
 20. **Keep side-effecting duplicates and report them.** If the same call runs twice and each run has a side effect, such as a network fetch or a logged warning, do not merge the two calls during a readability change. Report the duplication and let the user decide, because merging changes behaviour.
 21. **Order-dependent handlers need a comment that matches the real relation.** When the order of handlers or conditions matters, the comment must state the real relation between the cases, not a guess. Check it against the language's type hierarchy or by running the code.
+22. **Use the domain's words.** Name things with the vocabulary the business uses for them, such as `policy`, `claim` or `shipment`, not generic stand-ins such as `item`, `record` or `obj`. When the code has two names for one concept, pick the domain's name and use it everywhere. Principle 6 still applies: an external name is not renamed without agreement.
+23. **A reader should understand a function without reading the rest of the module.** If a function depends on global state or a module-level singleton that a reader must chase to understand it, say so in the report. Do not change its signature during a readability change, because that changes behaviour and every caller.
 
 ## Coverage gate
 
@@ -59,6 +61,7 @@ Run the suite on the code you are changing, not on a copy with other changes in 
 4. List what hurts reading, in this order:
    - comments that restate code,
    - names that are short, vague or misleading (`d`, `tmp`, `data`, `handle`),
+   - generic stand-ins for domain words (`item`, `record`, `obj`), or a second name for a concept the code already names, using principle 22,
    - long functions with sections that have their own purpose,
    - long expressions that need a name to be read,
    - magic numbers and strings, using principle 4 to decide which to name,
@@ -72,7 +75,7 @@ Run the suite on the code you are changing, not on a copy with other changes in 
 6. Compare the public output before and after, not just the tests. For data shapes, compare the generated schema or API output, ignoring description fields if you only want to see structural changes, and report the description changes separately. Diff the source too, and confirm that every changed line is a name, a comment, a docstring or a formatting change. Any other change is a behaviour change, and you should revert it.
 7. Check for lost facts. For every sentence removed from a comment or docstring, find where the same fact now lives. If it lives nowhere, put it back.
 8. If you find a bug at any point, stop work on that file, leave its code as it is, and report the bug and where it is. Do not fix it.
-9. Stop when the next change would not make the code clearer. Readability is not the goal of fewer lines, and not every name is needed.
+9. Stop when the next change would not make the code clearer. Before each change, ask: does it solve a real problem in the code now? Does it make the code easier to understand? Is the abstraction genuinely necessary? Could straightforward code do the same thing? If straightforward code is enough, use it. Readability is not the goal of fewer lines, and not every name is needed.
 
 ## Check
 
@@ -94,6 +97,7 @@ Run the suite on the code you are changing, not on a copy with other changes in 
 - Every new comment and docstring was re-read as a reviewer would read it, before the report.
 - Every merged call site gives the same output as the copies it replaced, including for missing or `None` arguments.
 - Every side-effecting duplicate that remains is reported, not silently merged.
+- Every change passes the four questions in Method step 9: it solves a real problem now, it makes the code easier to understand, any new abstraction is necessary, and no straightforward code would do.
 
 ## Report
 
