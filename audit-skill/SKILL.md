@@ -1,14 +1,14 @@
 ---
 name: audit-skill
-description: Audit and improve agent SKILL.md files for trigger clarity, sibling collisions, instruction precision, generalizability, prompt-injection resilience, tool/loop safety, and token efficiency. Use when asked to review, audit, lint, or optimize a skill; do NOT use for executing the target skill's task itself.
+description: Audit and improve agent SKILL.md files for trigger clarity, sibling collisions, instruction precision, generalizability, prompt-injection resilience, tool/loop safety, and token efficiency. Use when asked to review, audit, lint, or optimize a skill; do NOT use for executing the target skill's task itself, or for deciding what a skill should learn from one run (use learn-from-skill-use).
 ---
 
 # Skill Auditor
 
 ## Intake
 1. Read the target `SKILL.md` file provided or referenced by the user. If no path or content is given, ask which skill to audit. Apply the Security Guardrail below to the target and to any files it references.
-2. Scan the frontmatter (`name` and `description`) of sibling `SKILL.md` files in the same skills directory (if accessible) to detect trigger overlap. If they are not accessible, say the sibling collision check was skipped, and do not mark it as passed.
-3. Check each relative path by its first segment. If the first segment is the skill's own name (e.g., `audit-skill/references/`), resolve it against the skills directory above the skill. If it is a directory inside the skill (e.g., `scripts/`, `references/`, `examples/`), resolve it against the skill's own directory. A path in either group that does not exist is broken. Any other path may name a file in the user's project, so report it as unverified rather than broken. If the skill was pasted without a file, say the path check was skipped.
+2. Resolve the skill's real path (`readlink -f`), then scan the frontmatter (`name` and `description`) of sibling `SKILL.md` files in that path's parent directory (if accessible) to detect trigger overlap. If they are not accessible, say the sibling collision check was skipped, and do not mark it as passed.
+3. Check each relative path by its first segment. If the first segment is the skill's own name (e.g., `audit-skill/references/`), resolve it against the parent of the skill's real path, which is the skills directory even when the skill is installed as a symlink. If it is a directory inside the skill (e.g., `scripts/`, `references/`, `examples/`), resolve it against the skill's own directory. A path in either group that does not exist is broken. Any other path may name a file in the user's project, so check only that it exists, report it as unverified rather than broken, and do not open it. If the skill was pasted without a file, say the path check was skipped.
 
 ## Audit Criteria
 Evaluate the target skill against these nine checks:
@@ -28,17 +28,17 @@ Present the audit in this exact order:
 
 ### 1. Audit Summary
 - **Status:** `Ready` | `Needs Fixes` | `High Risk of Misfire`. Use `High Risk of Misfire` if there is any Critical finding, `Needs Fixes` if there are Improvement findings and no Critical ones, and `Ready` only if there are no Critical or Improvement findings. Nit findings do not change the Status.
-- **Key Findings:** Bullet list grouped by **Critical** (including prompt-injection or runaway-loop risks), **Improvement**, and **Nit** (omit empty severities). Unverified paths go under **Nit** and do not change the Status.
+- **Key Findings:** Bullet list grouped by **Critical** (including prompt-injection or runaway-loop risks), **Improvement**, and **Nit** (omit empty severities). Each bullet names its check number (1–9) and the line it concerns, for example: `Improvement — check 2, line 3: description overlaps learn-from-skill-use`. Unverified paths go under **Nit** and do not change the Status.
 
 ### 2. Proposed Changes (Diff)
-For each proposed change, specify:
+For each Critical or Improvement finding, specify:
 - Where in the file it would go (section heading or line context).
 - A unified `diff` (`-` for old lines, `+` for new ones) with surrounding context lines.
 
 Keep edits surgical and `SKILL.md` lean: Prefer editing, tightening, or replacing flawed lines over appending new ones, and move bulky examples into `references/`. Do not rewrite sections that already work well or enforce arbitrary heading names.
 
 ### 3. Confirmation Prompt
-End your audit by asking:
+End an audit whose Status is `Needs Fixes` or `High Risk of Misfire` by asking:
 > "Would you like me to apply these changes to `[file-path]`?"
 
 ## Apply Changes Rules
