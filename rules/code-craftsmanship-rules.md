@@ -80,6 +80,8 @@ Prefer `order.cancel()` over pulling fields out of an object and deciding for it
 
 Plain data (dataclasses, dicts or payloads that are only read) can be inspected directly. Do not add methods to a data record just to avoid reading its fields.
 
+Getters and setters follow the same test. A getter that returns a plain field can be read directly, with no `get_` wrapper. A getter that makes a decision belongs on the object as a named method (`order.is_cancellable()`). A setter on a plain record can assign directly. A setter on an object with invariants should be a method that names the change and checks it (`order.ship()`, not `order.status = "shipped"`).
+
 ## 19. Fail loudly on broken assumptions
 
 Assert the preconditions and invariants a function depends on, and raise on bad input rather than returning a value that looks valid. A reader can then see what the function assumes. Do not catch an error just to hide it. Use assertions for programmer errors; validate external input explicitly, and use named sentinels (rule 9) for "missing".
