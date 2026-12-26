@@ -39,7 +39,7 @@ The verdict and the event you send can differ: see "Choose the event" in step 5.
 
 ### 2. Review
 
-- Read the PR title, body, diff and the repo rules that apply to it, such as `CLAUDE.md` and `.claude/rules/` in the PR's repository.
+- Read the PR title, body, diff and the repo rules that apply to it, such as instruction files in the PR's repository (e.g. `CLAUDE.md`, `.claude/rules/`).
 - Find the issues. When the `code-review` skill is available, run it **without `--comment`**, because `--comment` posts each finding as a separate review. Use its findings as input and check each one yourself before keeping it.
 - For each finding, note the file, the line on the PR's head side, how serious it is (blocking or not), and a comment that states the problem, a concrete case where it goes wrong, and a fix.
 
@@ -102,7 +102,7 @@ Before submitting, check every finding in the body. If its `path:line` is commen
 Send the body and all inline comments in one request with the snippet below. Fill in the `<placeholders>` and run the snippet below as **one** Bash call. Run nothing else in that call: step 6 goes in a separate one.
 
 How the snippet protects the review:
-- **`bash -e <<'REVIEW_SNIPPET_END'`** runs it in a fresh shell that stops at the first failing command, before anything is sent. Don't use `set -e` or `( set -e ... )` instead. Claude Code's Bash tool runs each command inside an `&&` list, where bash ignores `set -e`. A failed comment would then be dropped silently, and the review posted without it. The script itself arrives on stdin, so a command inside it that reads stdin without its own pipe or redirect takes the rest of the script as its input. Checked: a bare `gh api --input -` with nothing piped in read the following lines as its request body, and those lines did not run. Piping a body in, as in `jq … | gh api --input -`, is fine.
+- **`bash -e <<'REVIEW_SNIPPET_END'`** runs it in a fresh shell that stops at the first failing command, before anything is sent. Don't use `set -e` or `( set -e ... )` instead. The Bash tool runs each command inside an `&&` list, where bash ignores `set -e`. A failed comment would then be dropped silently, and the review posted without it. The script itself arrives on stdin, so a command inside it that reads stdin without its own pipe or redirect takes the rest of the script as its input. Checked: a bare `gh api --input -` with nothing piped in read the following lines as its request body, and those lines did not run. Piping a body in, as in `jq … | gh api --input -`, is fine.
 - **Quoted heredocs** such as `<<'BODY_END_7d2f'` keep backticks, `$` and quotes as plain text. **`jq --rawfile`** turns each comment, including line breaks, into valid JSON. Never write the JSON by hand.
 - **Unusual delimiters.** A heredoc ends at the first line that is exactly its delimiter, and everything after that runs as shell commands. So never use `EOF`. If your review text contains a line equal to one of the delimiters, for example because it quotes this snippet, rename that delimiter.
 - **The head check** stops it with `head moved: nothing sent` if someone pushed since workflow step 1.

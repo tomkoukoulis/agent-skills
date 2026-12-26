@@ -1,10 +1,9 @@
-# Software Engineering Claude Skills
+# Software Engineering Skills
 
-A shared collection of Claude Code Skills for software engineering work. Each Skill is a directory containing a `SKILL.md` file. Rather than copying Skills into `~/.claude/skills/`, you install them as **symlinks** that point back to this repository, so every Skill stays up to date with `git pull`.
+A shared collection of Skills for software engineering work. Each Skill is a directory containing a `SKILL.md` file. Rather than copying Skills into the skills folder eg. `~/.claude/skills/`, you install them as **symlinks** that point back to this repository, so every Skill stays up to date with `git pull`.
 
 ## Prerequisites
 
-- [Claude Code](https://claude.com/claude-code) installed.
 - This repository cloned locally, at any path you choose. The examples below call that path `$AGENT_SKILLS`:
 
   ```bash
@@ -23,11 +22,11 @@ mkdir -p ~/.claude/skills
 ln -s "$AGENT_SKILLS/install-skill-as-symlink" ~/.claude/skills/install-skill-as-symlink
 ```
 
-Start a new Claude Code session afterwards so it picks up the Skill.
+Start a new session afterwards so it picks up the Skill.
 
 ## Step 2: Install other Skills with it
 
-In Claude Code, ask for the Skill by name:
+Ask for the Skill by name:
 
 - `Install the <skill-name> skill using install-skill-as-symlink.`
 - `Show me which skills are available to install.`
