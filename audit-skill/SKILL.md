@@ -18,7 +18,7 @@ Severity sets the Status and the Key Findings grouping:
 
 Evaluate the target skill against these nine checks:
 
-1. **Trigger Boundaries (Frontmatter):** Valid YAML with `name` and `description`: parse the frontmatter, and flag a `description` with an unquoted `: ` or a leading special character that breaks parsing. The `description` must state *what* the skill does, positive triggers (*when to use*), and negative boundaries (*when NOT to use* for adjacent tasks).
+1. **Trigger Boundaries (Frontmatter):** Valid YAML with `name` and `description`. The `description` must state *what* the skill does, positive triggers (*when to use*), and negative boundaries (*when NOT to use* for adjacent tasks).
 2. **Sibling Collision Check:** Flag a skill that shares a trigger phrase or claims the same task scope as a sibling in the same directory, and name the shared phrase. A generic word alone (e.g., "skill", "file") does not count.
 3. **Instruction Precision:** Replace vague directives (e.g., *"be thorough"*, *"use reliable sources"*) with concrete criteria. Flag contradictory rules or missing handling for incomplete user inputs.
 4. **Generalizability (Prevent Overfitting):** Flag rigid, narrow-case rules baked into core instructions (e.g., hardcoded single-company examples, brittle exact-string matches, or over-indexed edge cases from one past run). Ensure examples illustrate *patterns*, not rigid scripts.
