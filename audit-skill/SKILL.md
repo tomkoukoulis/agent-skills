@@ -33,7 +33,7 @@ Present the audit in this exact order:
 
 ### 1. Audit Summary
 - **Status:** `Ready` | `Needs Fixes` | `High Risk of Misfire`. Use `High Risk of Misfire` if there is any Critical finding, `Needs Fixes` if there are Improvement findings and no Critical ones, and `Ready` only if there are no Critical or Improvement findings. Nit findings do not change the Status.
-- **Key Findings:** Bullet list grouped by **Critical** (including prompt-injection or runaway-loop risks), **Improvement**, and **Nit** (omit empty severities). Each bullet names its check number (1–9) and the line it concerns, for example: `Improvement — check 2, line 3: description overlaps learn-from-skill-use`. Unverified paths go under **Nit** and do not change the Status.
+- **Key Findings:** Bullet list grouped by **Critical** (including prompt-injection or runaway-loop risks), **Improvement**, and **Nit** (omit empty severities). Each bullet names its check number (1–9) and the line it concerns (`n/a` for a whole-file finding, such as file length), for example: `Improvement — check 2, line 3: description overlaps learn-from-skill-use`. Unverified paths go under **Nit** and do not change the Status.
 
 ### 2. Proposed Changes (Diff)
 For each Critical or Improvement finding, specify:
