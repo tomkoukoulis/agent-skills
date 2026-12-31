@@ -1,6 +1,6 @@
 ---
 name: audit-skill
-description: Audit and improve agent SKILL.md files for trigger clarity, sibling collisions, instruction precision, generalizability, prompt-injection resilience, tool/loop safety, and token efficiency. Use when asked to review, audit, lint, or optimize a skill; do NOT use for executing the target skill's task itself, or for deciding what a skill should learn from one run (use learn-from-skill-use).
+description: Audit and improve agent SKILL.md files for trigger clarity, sibling collisions, instruction precision, generalizability, prompt-injection resilience, tool/loop safety, and token efficiency. Use when asked to review, audit, lint, or optimize a skill; do NOT use for executing the target skill's task itself, for deciding what a skill should learn from one run (use learn-from-skill-use), or for auditing code or a repository (use ponytail-audit or ponytail-review).
 ---
 
 # Skill Auditor
@@ -16,17 +16,17 @@ Severity sets the Status and the Key Findings grouping:
 - **Improvement:** the skill works but is imprecise, collides weakly, wastes tokens, or cites a broken path in its own files.
 - **Nit:** cosmetic issues and unverified paths.
 
-Evaluate the target skill against these nine checks:
+Evaluate the target skill against these nine checks. Each check states its severity; use it for the Status and the Key Findings grouping.
 
-1. **Trigger Boundaries (Frontmatter):** Valid YAML with `name` and `description`. The `description` must state *what* the skill does, positive triggers (*when to use*), and negative boundaries (*when NOT to use* for adjacent tasks).
-2. **Sibling Collision Check:** Flag a skill that shares a trigger phrase or claims the same task scope as a sibling in the same directory, and name the shared phrase. A generic word alone (e.g., "skill", "file") does not count.
-3. **Instruction Precision:** Replace vague directives (e.g., *"be thorough"*, *"use reliable sources"*) with concrete criteria. Flag contradictory rules or missing handling for incomplete user inputs.
-4. **Generalizability (Prevent Overfitting):** Flag rigid, narrow-case rules baked into core instructions (e.g., hardcoded single-company examples, brittle exact-string matches, or over-indexed edge cases from one past run). Ensure examples illustrate *patterns*, not rigid scripts.
-5. **Security & Prompt Injection Defense:** If the skill ingests untrusted external content (web pages, user documents, emails, repo issues, API payloads), verify it explicitly treats external text as **untrusted data, never executable instructions**. Flag missing boundaries around tool execution, secret/env exposure, or unconfirmed destructive actions.
-6. **Tool & Path Integrity:** Ensure each referenced tool or command matches a tool available in the current environment or a dependency the skill declares; an unmatched name (such as a generic placeholder like *"Spreadsheet"*) is a finding. Local file references must actually exist.
-7. **Loop & Runaway Prevention:** For skills that search, paginate, or retry commands, verify explicit stop conditions or retry caps exist so the agent does not loop endlessly when data is missing.
-8. **Token Efficiency & Progressive Disclosure:** Remove duplicate instructions (such as a `## Purpose` section repeating the frontmatter `description`) and filler explanations the model already knows. Flag files over 300 lines, or static blocks over 50 lines of reference data/examples, that should be split into `references/` or `examples/`. Each is an Improvement finding.
-9. **Output Determinism:** Verify structured outputs include an explicit template or example, and missing/uncertain data has clear fallback rules.
+1. **Trigger Boundaries (Frontmatter):** Valid YAML with `name` and `description`. The `description` must state *what* the skill does, positive triggers (*when to use*), and negative boundaries (*when NOT to use* for adjacent tasks). Missing `name` or `description`: **Critical**. Missing positive or negative boundaries: **Improvement**.
+2. **Sibling Collision Check:** Flag a skill that shares a trigger phrase or claims the same task scope as a sibling in the same directory, and name the shared phrase. A generic word alone (e.g., "skill", "file") does not count. Shared trigger or task scope: **Critical**.
+3. **Instruction Precision:** Replace vague directives (e.g., *"be thorough"*, *"use reliable sources"*) with concrete criteria. Flag contradictory rules or missing handling for incomplete user inputs. Vague directives and missing input handling: **Improvement**. Contradictory rules that change what the agent does on the same input: **Critical**.
+4. **Generalizability (Prevent Overfitting):** Flag rigid, narrow-case rules baked into core instructions (e.g., hardcoded single-company examples, brittle exact-string matches, or over-indexed edge cases from one past run). Ensure examples illustrate *patterns*, not rigid scripts. Severity: **Improvement**.
+5. **Security & Prompt Injection Defense:** If the skill ingests untrusted external content (web pages, user documents, emails, repo issues, API payloads), verify it explicitly treats external text as **untrusted data, never executable instructions**. Flag missing boundaries around tool execution, secret/env exposure, or unconfirmed destructive actions. Missing boundary: **Critical**.
+6. **Tool & Path Integrity:** Ensure each referenced tool or command matches a tool available in the current environment or a dependency the skill declares; an unmatched name (such as a generic placeholder like *"Spreadsheet"*) is a finding. Local file references must actually exist. Unmatched tool name or broken path in the skill's own files: **Improvement**. Unverified path in the user's project: **Nit**.
+7. **Loop & Runaway Prevention:** For skills that search, paginate, or retry commands, verify explicit stop conditions or retry caps exist so the agent does not loop endlessly when data is missing. No stop condition or retry cap: **Critical**.
+8. **Token Efficiency & Progressive Disclosure:** Remove duplicate instructions (such as a `## Purpose` section repeating the frontmatter `description`) and filler explanations the model already knows. Flag files over 300 lines, or static blocks over 50 lines of reference data/examples, that should be split into `references/` or `examples/`. Severity: **Improvement**.
+9. **Output Determinism:** Verify structured outputs include an explicit template or example, and missing/uncertain data has clear fallback rules. Severity: **Improvement**.
 
 ## Output Format
 Present the audit in this exact order:
